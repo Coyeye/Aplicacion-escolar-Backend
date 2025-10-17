@@ -19,3 +19,14 @@ class AdminSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 # agregar serializers para estudiantes y maestros
+class AlumnoSerializer(serializers.ModelSerializer):
+    user=UserSerializer(read_only=True)
+    class Meta:
+        model = Alumnos
+        fields = '__all__'
+
+class MaestroSerializer(serializers.ModelSerializer):
+    user=UserSerializer(read_only=True)
+    class Meta:
+        model = Maestros
+        fields = '__all__'

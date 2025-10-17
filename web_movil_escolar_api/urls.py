@@ -2,20 +2,28 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from .views.bootstrap import VersionView
-from web_movil_escolar_api.views import bootstrap
-from web_movil_escolar_api.views import users
-from web_movil_escolar_api.views import auth
-#from web_movil_escolar_api.views import alumnos, maestros
 
+from .views.bootstrap import VersionView
+from web_movil_escolar_api.views import bootstrap, users, auth, alumnos, maestros
 
 urlpatterns = [
-    #create admin
-    path('admin/', users.AdminView.as_view()),
-    #Admin data
-    path('lista-admins/', users.AdminAll.as_view()),
-    #edit admin
-    #path('admins-edit/', users.AdminsViewEdit.as_view()),
+    # ------------------------------
+    # ADMINISTRADORES ver si no ocupo la de ant
+    # ------------------------------
+    path('admin/', users.AdminView.as_view(), name='admin-create'),
+    path('lista-admins/', users.AdminAll.as_view(), name='admin-list'),
+
+    # ------------------------------
+    # ALUMNOS
+    # ------------------------------
+    path('alumno/', alumnos.AlumnoView.as_view(), name='alumno-create'),
+    path('lista-alumnos/', alumnos.AlumnoAll.as_view(), name='alumno-list'),
+
+    # ------------------------------
+    # MAESTROS
+    # ------------------------------
+    path('maestro/', maestros.MaestroView.as_view(), name='maestro-create'),
+    path('lista-maestros/', maestros.MaestroAll.as_view(), name='maestro-list'),
 ]
 
 if settings.DEBUG:
